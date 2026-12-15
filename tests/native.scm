@@ -1,0 +1,7 @@
+(import (scheme base) (soop) (only (ocotillo classes) class? is-a?)
+        (only collections UserList) (only builtins issubclass type len))
+(define-class (items) (UserList)
+  (methods (__len__ () 7)))
+(unless (and (class? items) (issubclass (type (make-items)) UserList)
+             (is-a? (make-items) UserList) (= 7 (len (make-items))))
+  (error "expected native Python subclass and method dispatch"))

@@ -1,0 +1,5 @@
+(import (rnrs) (only (chezscheme) include) (soop))
+(define (check expected actual)
+  (unless (equal? expected actual) (error 'soop "mismatch" expected actual)))
+(include "tests/shared.scm")
+(display "SOOP checks passed\n")

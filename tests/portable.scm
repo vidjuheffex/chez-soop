@@ -1,0 +1,5 @@
+(import (scheme base) (scheme write) (soop portable))
+(define (check expected actual)
+  (unless (equal? expected actual) (error "mismatch" expected actual)))
+(include "shared.scm")
+(display "SOOP checks passed\n")
